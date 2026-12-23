@@ -26,8 +26,9 @@ const HOME = {
 
 type Answers = { version?: unknown; help?: unknown; home?: unknown; stderr?: string; exit?: number }
 
-function evaluate(name: string, call: string, env: NodeJS.ProcessEnv = {}) {
-  const code = `import { ${name} } from ${JSON.stringify(pathToFileURL(SCRIPT).href)}; ${name}(${call})`
+function evaluate(name: string, call: string, env: NodeJS.ProcessEnv = {}, print = '') {
+  const start = print ? `${print}(JSON.stringify(${name}(${call})))` : `${name}(${call})`
+  const code = `import { ${name} } from ${JSON.stringify(pathToFileURL(SCRIPT).href)}; ${start}`
   return spawnSync(process.execPath, ['--input-type=module', '--eval', code], {
     encoding: 'utf8',
     env: { ...process.env, ...env },
@@ -91,6 +92,29 @@ it('rejects a system without a package before it looks at files or runs npm', ()
   expect(status).toBe(1)
   expect(stderr).toContain('no package for linux/riscv64')
   expect(stderr).not.toContain('ENOENT')
+})
+
+it('quotes paths on Windows, but not the bare name npm', () => {
+  const line = (command: string, args: string[], platform: string) => {
+    const call = [command, args, platform].map((value) => JSON.stringify(value)).join(', ')
+    const { stdout } = evaluate('commandLine', call, {}, 'console.log')
+    return JSON.parse(stdout)
+  }
+  expect(line('npm', ['install', 'C:\\a b\\x.tgz'], 'win32')).toEqual({
+    file: 'npm',
+    args: ['"install"', '"C:\\a b\\x.tgz"'],
+    shell: true,
+  })
+  expect(line('C:\\a b\\actimate', ['--help'], 'win32')).toEqual({
+    file: '"C:\\a b\\actimate"',
+    args: ['"--help"'],
+    shell: true,
+  })
+  expect(line('npm', ['install', '/a b/x.tgz'], 'linux')).toEqual({
+    file: 'npm',
+    args: ['install', '/a b/x.tgz'],
+    shell: false,
+  })
 })
 
 it('installs the main package and the one for this system like a user would', () => {

@@ -25,15 +25,25 @@ function fail(message) {
   throw new Error(`clean-install smoke failed: ${message}`)
 }
 
-/** npm and the installed command are .cmd files on Windows, which need a shell. */
+/**
+ * npm and the installed command are .cmd files on Windows, which need a shell.
+ * A bare name such as npm must stay without quotes there: with them, npm.cmd
+ * looks for its own files in the current folder.
+ */
+export function commandLine(command, args, platform = process.platform) {
+  if (platform !== 'win32') return { file: command, args, shell: false }
+  const quote = (value) => `"${value}"`
+  const file = /[\\/]/.test(command) ? quote(command) : command
+  return { file, args: args.map(quote), shell: true }
+}
+
 function run(command, args, options) {
-  const windows = process.platform === 'win32'
-  const quote = (value) => (windows ? `"${value}"` : value)
-  const result = spawnSync(quote(command), args.map(quote), {
+  const line = commandLine(command, args)
+  const result = spawnSync(line.file, line.args, {
     cwd: options.cwd,
     env: options.env,
     encoding: 'utf8',
-    shell: windows,
+    shell: line.shell,
   })
   if (result.error) fail(`${options.label} could not start: ${result.error.message}`)
   if (result.status !== 0) {
