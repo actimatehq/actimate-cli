@@ -1,0 +1,26 @@
+{
+  "name": "actimate-cli-releases",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Packages the Actimate CLI for npm, PyPI and crates.io.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p npm/cli",
+    "typecheck": "tsc -p .",
+    "test": "npm run build && npm run typecheck && vitest run && npm run test:pypi && npm run test:crate",
+    "test:pypi": "python3 -m unittest discover -s pypi",
+    "test:crate": "cargo test --locked --manifest-path crates/actimate/Cargo.toml",
+    "pack:npm": "npm run build && node scripts/pack-npm.ts",
+    "publish:npm": "node scripts/publish-npm.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

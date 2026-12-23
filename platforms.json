@@ -1,0 +1,49 @@
+[
+  {
+    "platform": "darwin",
+    "arch": "arm64",
+    "packageName": "@actimate/cli-darwin-arm64",
+    "packageDirectory": "npm/cli-darwin-arm64",
+    "executable": "actimate",
+    "releaseFile": "actimate-darwin-arm64",
+    "wheelTag": "macosx_11_0_arm64"
+  },
+  {
+    "platform": "darwin",
+    "arch": "x64",
+    "packageName": "@actimate/cli-darwin-x64",
+    "packageDirectory": "npm/cli-darwin-x64",
+    "executable": "actimate",
+    "releaseFile": "actimate-darwin-x64",
+    "wheelTag": "macosx_11_0_x86_64"
+  },
+  {
+    "platform": "linux",
+    "arch": "x64",
+    "libc": "glibc",
+    "packageName": "@actimate/cli-linux-x64",
+    "packageDirectory": "npm/cli-linux-x64",
+    "executable": "actimate",
+    "releaseFile": "actimate-linux-x64",
+    "wheelTag": "manylinux_2_17_x86_64.manylinux2014_x86_64"
+  },
+  {
+    "platform": "linux",
+    "arch": "arm64",
+    "libc": "glibc",
+    "packageName": "@actimate/cli-linux-arm64",
+    "packageDirectory": "npm/cli-linux-arm64",
+    "executable": "actimate",
+    "releaseFile": "actimate-linux-arm64",
+    "wheelTag": "manylinux_2_17_aarch64.manylinux2014_aarch64"
+  },
+  {
+    "platform": "win32",
+    "arch": "x64",
+    "packageName": "@actimate/cli-windows-x64",
+    "packageDirectory": "npm/cli-windows-x64",
+    "executable": "actimate.exe",
+    "releaseFile": "actimate-windows-x64.exe",
+    "wheelTag": "win_amd64"
+  }
+]

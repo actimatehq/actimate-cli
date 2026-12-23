@@ -1,0 +1,34 @@
+[package]
+name = "actimate"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Command-line tools for Actimate tasks, habits, notes, goals, reminders and focus."
+license-file = "../../LICENSE"
+readme = "../../README.md"
+homepage = "https://actimate.io"
+repository = "https://github.com/actimatehq/actimate-cli"
+keywords = ["actimate", "productivity", "tasks", "habits", "cli"]
+categories = ["command-line-utilities"]
+include = ["src/**/*.rs", "SHA256SUMS", "Cargo.lock"]
+
+[dependencies]
+sha2 = "0.11"
+ureq = { version = "3.6", default-features = false, features = ["rustls"] }
+
+[target.'cfg(windows)'.dependencies]
+ctrlc = "3"
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+expect_used = "deny"
+panic = "deny"
+unwrap_used = "deny"
+
+[profile.release]
+strip = true

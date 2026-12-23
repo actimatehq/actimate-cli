@@ -1,0 +1,34 @@
+{
+  "name": "@actimate/cli-linux-arm64",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Standalone Actimate CLI executable for 64-bit ARM Linux systems.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://actimate.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/actimatehq/actimate-cli.git",
+    "directory": "npm/cli-linux-arm64"
+  },
+  "keywords": [
+    "actimate",
+    "productivity",
+    "tasks",
+    "habits",
+    "cli"
+  ],
+  "os": [
+    "linux"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "libc": [
+    "glibc"
+  ],
+  "files": [
+    "bin/actimate",
+    "README.md",
+    "LICENSE"
+  ]
+}
