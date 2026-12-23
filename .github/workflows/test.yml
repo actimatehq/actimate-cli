@@ -34,8 +34,11 @@ jobs:
         run: |
           cargo fmt --check
           cargo clippy --locked --all-targets -- -D warnings
-      # "cargo install" takes the newest dependencies instead of those in the lockfile.
+      # From crates.io, "cargo install" takes the newest dependencies: not those in the
+      # lockfile, and also those that need a newer Rust.
       - name: Install the crate with the oldest supported Rust, like a user does
+        env:
+          CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: allow
         run: |
           rustup toolchain install 1.85.0 --profile minimal
           cp -R crates README.md LICENSE "$RUNNER_TEMP"
