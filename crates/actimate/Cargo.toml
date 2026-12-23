@@ -1,6 +1,6 @@
 [package]
 name = "actimate"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.85"
 description = "Command-line tools for Actimate tasks, habits, notes, goals, reminders and focus."
@@ -13,7 +13,8 @@ categories = ["command-line-utilities"]
 include = ["src/**/*.rs", "SHA256SUMS", "Cargo.lock"]
 
 [dependencies]
-sha2 = "0.11"
+# Newer versions of 0.11 need Rust 1.88, and "cargo install" ignores the lockfile.
+sha2 = ">=0.11.0, <0.11.1"
 ureq = { version = "3.6", default-features = false, features = ["rustls"] }
 
 [target.'cfg(windows)'.dependencies]

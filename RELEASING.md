@@ -35,11 +35,11 @@ A published version is permanent. Fix a bad one with the next version.
 5. Create the GitHub release from that commit with the same six files:
 
    ```bash
-   gh release create v0.2.0 --target main --title "Actimate CLI 0.2.0" release-files/*
+   gh release create v0.2.1 --target main --title "Actimate CLI 0.2.1" release-files/*
    ```
 
 6. Start the workflow with
-   `gh workflow run release.yml --ref main --field version=0.2.0`. It stops if the
+   `gh workflow run release.yml --ref main --field version=0.2.1`. It stops if the
    version is not the one in `package.json`.
 
 The workflow downloads the files, compares them with the committed checksums, packs
@@ -48,9 +48,10 @@ start. They do not depend on each other and skip what is already published. If o
 fails, use "Re-run failed jobs", which keeps the packages of that run. Do the same if
 GitHub cancels a macOS job because it had no free machine.
 
-`macos-checks.sha256` lists the files of 0.2.0 that had already passed on GitHub's
-macOS machines, so that release did not repeat the check. A release with any other
-file checks it on both Macs.
+GitHub has had no free macOS machine for this repository so far.
+`macos-checks.sha256` lists the files for macOS that have already passed the same
+steps on GitHub's macOS machines elsewhere. A release of exactly these files does not
+repeat them. Any other file for macOS is checked on both Macs.
 
 ## Tokens
 

@@ -2,8 +2,8 @@
 //
 // These are always all five systems, with one exception. When every file for macOS
 // is byte for byte listed in macos-checks.sha256, it has already passed on both
-// macOS machines, and the check is not repeated. GitHub had no macOS machine for
-// this repository when 0.2.0 was released. Any other file needs the Macs again.
+// macOS machines, and the check is not repeated. The list exists because GitHub has
+// had no free macOS machine for this repository. Any other file needs the Macs again.
 //
 // Usage: node scripts/smoke-runners.ts <folder with npm/ and wheels/>
 

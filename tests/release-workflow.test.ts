@@ -16,6 +16,7 @@ type Step = {
 }
 type Job = {
   if?: string
+  'runs-on'?: string
   'continue-on-error'?: unknown
   needs?: string | string[]
   outputs?: Record<string, string>
@@ -151,6 +152,7 @@ it('installs every package on every platform before it publishes', () => {
   // tests/smoke-runners.test.ts shows that the script asks for all five, unless both
   // Macs have already passed with exactly the same files.
   expect(smoke.strategy?.matrix).toEqual({ runner: '${{ fromJSON(needs.prepare.outputs.runners) }}' })
+  expect(smoke['runs-on']).toBe('${{ matrix.runner }}')
   expect(prepare.outputs).toEqual({ runners: '${{ steps.smoke-runners.outputs.runners }}' })
   const packed = prepare.steps.findIndex((step) => step.run?.includes('build_wheels.py'))
   expect(prepare.steps.filter((step) => step.id !== undefined)).toEqual([prepare.steps[packed + 1]])

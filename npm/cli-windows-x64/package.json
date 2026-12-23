@@ -1,6 +1,6 @@
 {
   "name": "@actimate/cli-windows-x64",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": true,
   "description": "Standalone Actimate CLI executable for 64-bit Windows systems.",
   "license": "SEE LICENSE IN LICENSE",
