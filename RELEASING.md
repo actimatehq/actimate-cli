@@ -44,8 +44,13 @@ A published version is permanent. Fix a bad one with the next version.
 
 The workflow downloads the files, compares them with the committed checksums, packs
 everything, and installs it on all five systems. Only then do the three publish jobs
-start. They do not depend on each other and skip what is already published, so
-rerun the workflow if one fails.
+start. They do not depend on each other and skip what is already published. If one
+fails, use "Re-run failed jobs", which keeps the packages of that run. Do the same if
+GitHub cancels a macOS job because it had no free machine.
+
+`macos-checks.sha256` lists the files of 0.2.0 that had already passed on GitHub's
+macOS machines, so that release did not repeat the check. A release with any other
+file checks it on both Macs.
 
 ## Tokens
 

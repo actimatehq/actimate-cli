@@ -23,6 +23,8 @@ jobs:
     if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      runners: ${{ steps.smoke-runners.outputs.runners }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,6 +50,9 @@ jobs:
           mkdir dist
           npm run pack:npm -- --release-files release-files --output-dir dist/npm
           python3 pypi/build_wheels.py release-files dist/wheels
+      - name: Choose the machines that check the packages
+        id: smoke-runners
+        run: node scripts/smoke-runners.ts dist >> "$GITHUB_OUTPUT"
       - name: List the files of the crate and build it from them
         run: |
           cargo package --locked --list --manifest-path crates/actimate/Cargo.toml
@@ -70,7 +75,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm, windows-2025]
+        runner: ${{ fromJSON(needs.prepare.outputs.runners) }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     defaults:

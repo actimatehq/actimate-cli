@@ -1,0 +1,16 @@
+# These files of 0.2.0 passed every step of the job "smoke" on GitHub's macos-15 and
+# macos-15-intel machines on 2026-12-23. See scripts/smoke-runners.ts.
+9a74656ee6ca062549574ba9dc26b0af9ed7196eb4ed2cb3010b8cbce5ba3704  npm/actimate-cli-0.2.0.tgz
+36336dbaa91051f20c8e7c246277e23873bd7299bf879285d3b263239edad883  npm/actimate-cli-darwin-arm64-0.2.0.tgz
+47ddbc7ebc0eda50cf45d57a2ef12bbfd0f3bb9df9591db9b69869946506eb31  npm/actimate-cli-darwin-x64-0.2.0.tgz
+f52554cac90b55959a633e7359560eb06aa92af0683278c122504fec0f1d37d2  wheels/actimate-0.2.0-py3-none-macosx_11_0_arm64.whl
+c44e9e7487d08cd8c8f6fab1beadca5c2764cebca4790ba21c39a22bec2a96e7  wheels/actimate-0.2.0-py3-none-macosx_11_0_x86_64.whl
+b477d157d6e1c1e6b5bee60c2fe0075a481f556ed503ebf717a4e3979e2056c3  crates/actimate/Cargo.lock
+6b8eb633703fff6eae55d177b062dd901ebe0c9458f65b825338358b63b7f7cb  crates/actimate/Cargo.toml
+8795a68ffabebdae65288c4426473b0ac083ba12395815899c62f5f013a0ba29  crates/actimate/SHA256SUMS
+1312c7122574c2ec6f415fa872d014b7309ad7bb010c6efa8d919a528cf008a7  crates/actimate/clippy.toml
+02da6a94076e95f7a6f308fcc438ca8d8e633591ac9409962a3dfbac67b365e5  crates/actimate/src/main.rs
+117c8d7aadbced14b3a86b1b20617943b1838d588ef8d2c62a3f8ef90634188b  crates/actimate/src/release.rs
+4c3a3f229cddecc6a1472635f79b70ff141a7dd4d9ccd37f06c5b60e9872e308  crates/actimate/src/run.rs
+a65df56e94b4407e27b1248e0853d813d5605179e6e65b012dbd73657a21bef1  crates/actimate/src/store.rs
+af50fb7acaa11b003b5f6faabf5f9eacf59bac44eca2617c1ce6b29858981385  crates/actimate/src/store/tests.rs

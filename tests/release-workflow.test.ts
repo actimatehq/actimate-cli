@@ -2,10 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { expect, it } from 'vitest'
 import { parse } from 'yaml'
-import { RELEASE_PLATFORMS, REPOSITORY_ROOT } from '../scripts/platforms.ts'
+import { REPOSITORY_ROOT } from '../scripts/platforms.ts'
 
 type Step = {
   name?: string
+  id?: string
   uses?: string
   run?: string
   if?: string
@@ -17,10 +18,11 @@ type Job = {
   if?: string
   'continue-on-error'?: unknown
   needs?: string | string[]
+  outputs?: Record<string, string>
   environment?: string
   permissions?: Record<string, string>
   steps: Step[]
-  strategy?: { matrix: { runner: string[] } }
+  strategy?: { matrix: { runner: string } }
 }
 type Workflow = { on: Record<string, unknown>; permissions: unknown; jobs: Record<string, Job> }
 
@@ -145,15 +147,18 @@ it('checks the downloaded programs before it uses them', () => {
 })
 
 it('installs every package on every platform before it publishes', () => {
-  const { smoke } = release.jobs
-  expect(smoke.strategy?.matrix.runner).toEqual([
-    'macos-15',
-    'macos-15-intel',
-    'ubuntu-24.04',
-    'ubuntu-24.04-arm',
-    'windows-2025',
-  ])
-  expect(smoke.strategy?.matrix.runner).toHaveLength(RELEASE_PLATFORMS.length)
+  const { prepare, smoke } = release.jobs
+  // tests/smoke-runners.test.ts shows that the script asks for all five, unless both
+  // Macs have already passed with exactly the same files.
+  expect(smoke.strategy?.matrix).toEqual({ runner: '${{ fromJSON(needs.prepare.outputs.runners) }}' })
+  expect(prepare.outputs).toEqual({ runners: '${{ steps.smoke-runners.outputs.runners }}' })
+  const packed = prepare.steps.findIndex((step) => step.run?.includes('build_wheels.py'))
+  expect(prepare.steps.filter((step) => step.id !== undefined)).toEqual([prepare.steps[packed + 1]])
+  expect(prepare.steps[packed + 1]).toEqual({
+    name: 'Choose the machines that check the packages',
+    id: 'smoke-runners',
+    run: 'node scripts/smoke-runners.ts dist >> "$GITHUB_OUTPUT"',
+  })
   const node = smoke.steps.find((step) => step.uses?.startsWith('actions/setup-node@'))
   expect(node?.with?.['node-version']).toBe(20)
   for (const command of [
