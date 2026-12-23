@@ -1,13 +1,13 @@
-# These files of 0.2.0 passed every step of the job "smoke" on GitHub's macos-15 and
+# These files of 0.2.1 passed the macOS steps of the job "smoke" on GitHub's macos-15 and
 # macos-15-intel machines on 2026-12-23. See scripts/smoke-runners.ts.
-9a74656ee6ca062549574ba9dc26b0af9ed7196eb4ed2cb3010b8cbce5ba3704  npm/actimate-cli-0.2.0.tgz
-36336dbaa91051f20c8e7c246277e23873bd7299bf879285d3b263239edad883  npm/actimate-cli-darwin-arm64-0.2.0.tgz
-47ddbc7ebc0eda50cf45d57a2ef12bbfd0f3bb9df9591db9b69869946506eb31  npm/actimate-cli-darwin-x64-0.2.0.tgz
-f52554cac90b55959a633e7359560eb06aa92af0683278c122504fec0f1d37d2  wheels/actimate-0.2.0-py3-none-macosx_11_0_arm64.whl
-c44e9e7487d08cd8c8f6fab1beadca5c2764cebca4790ba21c39a22bec2a96e7  wheels/actimate-0.2.0-py3-none-macosx_11_0_x86_64.whl
-b477d157d6e1c1e6b5bee60c2fe0075a481f556ed503ebf717a4e3979e2056c3  crates/actimate/Cargo.lock
-6b8eb633703fff6eae55d177b062dd901ebe0c9458f65b825338358b63b7f7cb  crates/actimate/Cargo.toml
-8795a68ffabebdae65288c4426473b0ac083ba12395815899c62f5f013a0ba29  crates/actimate/SHA256SUMS
+1eda4e8dca4f2c8c10def1783e9957b7765b47dd700baacbadf0e48583140367  npm/actimate-cli-0.2.1.tgz
+1152e51b78373d3e53e462434865b7707ae230da13dfc040a8682f7ded138617  npm/actimate-cli-darwin-arm64-0.2.1.tgz
+dbeee375ca46a70b610d14caf16a6435215aa5cdefa7d498956381dfd16141c9  npm/actimate-cli-darwin-x64-0.2.1.tgz
+bdd11c496daced19a1a59a64250e604ce4c8e367b675155e2b25cac57e9f82aa  wheels/actimate-0.2.1-py3-none-macosx_11_0_arm64.whl
+20caa0aa101862e6af459179ed7ea9917408966ccef8ebc55f1a84c8c1eba202  wheels/actimate-0.2.1-py3-none-macosx_11_0_x86_64.whl
+93a4cad4e9ea945676498b824783445c9019c48cef52cd3ad583d1ebb309e511  crates/actimate/Cargo.lock
+5441997be58bb8838381eac2637d816a43a5282c6e8bf55adf7f97ad4b098a44  crates/actimate/Cargo.toml
+e3ada21f789ded3a2dc3acd33d6e5adc685b9d4fae3213ba36427fb6a90a8ccc  crates/actimate/SHA256SUMS
 1312c7122574c2ec6f415fa872d014b7309ad7bb010c6efa8d919a528cf008a7  crates/actimate/clippy.toml
 02da6a94076e95f7a6f308fcc438ca8d8e633591ac9409962a3dfbac67b365e5  crates/actimate/src/main.rs
 117c8d7aadbced14b3a86b1b20617943b1838d588ef8d2c62a3f8ef90634188b  crates/actimate/src/release.rs
