@@ -2,7 +2,7 @@
 
 import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { join } from 'node:path'
@@ -19,6 +19,14 @@ const target = RELEASE_PLATFORMS.find(
   ({ platform, arch }) => platform === process.platform && arch === process.arch,
 )
 if (!target) throw new Error(`no program for ${process.platform}-${process.arch}`)
+
+/** Downloaded files are not executable, so a test that starts one needs a copy. */
+function copyProgram(folder: string): string {
+  const program = join(folder, target?.releaseFile ?? '')
+  cpSync(join(RELEASE, target?.releaseFile ?? ''), program)
+  chmodSync(program, 0o755)
+  return program
+}
 
 /** Never uses the login or the settings of the person who runs the tests. */
 function environment(folder: string): NodeJS.ProcessEnv {
@@ -109,10 +117,11 @@ it('a clean npm install works', () => {
 })
 
 it('the installed command passes on the exit code and both outputs', () => {
-  const { actimate, env } = installNpm(temporaryFolder())
+  const folder = temporaryFolder()
+  const { actimate, env } = installNpm(folder)
   const failed = run(actimate, ['task', 'unknown-command'], env)
   expect(failed.status).not.toBe(0)
-  const direct = run(join(RELEASE, target.releaseFile), ['task', 'unknown-command'], env)
+  const direct = run(copyProgram(folder), ['task', 'unknown-command'], env)
   expect([failed.status, failed.stdout, failed.stderr]).toEqual([direct.status, direct.stdout, direct.stderr])
 })
 
@@ -174,13 +183,13 @@ it('the crate runs the program from its folder only while the checksum is right'
   const parent = process.platform === 'darwin' ? 'Library/Caches' : '.cache'
   const cache = join(folder, parent, 'actimate', RELEASE_VERSION)
   mkdirSync(cache, { recursive: true })
-  cpSync(join(RELEASE, target.releaseFile), join(cache, target.releaseFile))
+  const program = copyProgram(cache)
   const launcher = join(process.env.CARGO_TARGET_DIR ?? join(CRATE, 'target'), 'debug/actimate')
   expectVersion(launcher, [], env)
 
   // A changed program is not run. Without a network there is no new copy either.
   const marker = join(folder, 'changed-program-was-run')
-  writeFileSync(join(cache, target.releaseFile), `#!/bin/sh\ntouch '${marker}'\n`)
+  writeFileSync(program, `#!/bin/sh\ntouch '${marker}'\n`)
   const offline = { ...env, HTTPS_PROXY: 'http://127.0.0.1:9', ALL_PROXY: 'http://127.0.0.1:9' }
   const { status, stderr } = run(launcher, ['--version'], offline)
   expect(stderr).toContain('actimate: could not download https://github.com/actimatehq/actimate-cli/')
