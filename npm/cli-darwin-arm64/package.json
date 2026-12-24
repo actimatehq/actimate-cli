@@ -1,6 +1,6 @@
 {
   "name": "@actimate/cli-darwin-arm64",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Standalone Actimate CLI executable for Macs with Apple silicon.",
   "license": "SEE LICENSE IN LICENSE",

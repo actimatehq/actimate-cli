@@ -1,6 +1,6 @@
 {
   "name": "@actimate/cli",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Actimate command-line tools for tasks, habits, notes, goals, reminders, and focus.",
   "license": "SEE LICENSE IN LICENSE",
@@ -29,10 +29,10 @@
     "node": ">=20"
   },
   "optionalDependencies": {
-    "@actimate/cli-darwin-arm64": "0.2.1",
-    "@actimate/cli-darwin-x64": "0.2.1",
-    "@actimate/cli-linux-x64": "0.2.1",
-    "@actimate/cli-linux-arm64": "0.2.1",
-    "@actimate/cli-windows-x64": "0.2.1"
+    "@actimate/cli-darwin-arm64": "0.3.0",
+    "@actimate/cli-darwin-x64": "0.3.0",
+    "@actimate/cli-linux-x64": "0.3.0",
+    "@actimate/cli-linux-arm64": "0.3.0",
+    "@actimate/cli-windows-x64": "0.3.0"
   }
 }
