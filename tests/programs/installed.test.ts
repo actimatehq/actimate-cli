@@ -3,8 +3,7 @@
 import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
 import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
-import { createServer } from 'node:http'
-import type { AddressInfo } from 'node:net'
+import { open } from 'node:fs/promises'
 import { join } from 'node:path'
 import { beforeAll, expect, it } from 'vitest'
 import { packageSpecs, packRelease } from '../../scripts/pack-npm.ts'
@@ -34,7 +33,6 @@ function environment(folder: string): NodeJS.ProcessEnv {
     PATH: process.env.PATH,
     HOME: folder,
     ACTIMATE_CONFIG: join(folder, 'config.json'),
-    ACTIMATE_INSECURE_STORAGE: '1',
     npm_config_cache: join(folder, 'npm-cache'),
     npm_config_offline: 'true',
     npm_config_update_notifier: 'false',
@@ -127,24 +125,22 @@ it('the installed command passes on the exit code and both outputs', () => {
 
 it('Ctrl-C ends the launcher and the program', async () => {
   const { actimate, env } = installNpm(temporaryFolder())
-  // This server never answers, so the program waits until it is stopped.
-  const server = createServer()
-  server.listen(0, '127.0.0.1')
-  await once(server, 'listening')
-  const host = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
-  const child = spawn(actimate, ['account', 'status'], {
-    env: { ...env, ACTIMATE_API_HOST: host, ACTIMATE_TOKEN: 'test-token' },
-    stdio: 'ignore',
-  })
+  // The program waits for somebody to write its config file until it is stopped.
+  expect(run('mkfifo', [env.ACTIMATE_CONFIG ?? ''], env).status).toBe(0)
+  const child = spawn(actimate, ['account', 'status'], { env, stdio: 'ignore' })
   try {
-    const [request] = await once(server, 'request')
-    const closed = once(request.socket, 'close')
+    // Opens only when the program reads.
+    const config = await open(env.ACTIMATE_CONFIG ?? '', 'w')
     child.kill('SIGINT')
     expect(await once(child, 'exit')).toEqual([null, 'SIGINT'])
-    await closed
+    // Writing fails once no program is left that could read.
+    const writeUntilNobodyReads = async () => {
+      for (;;) await config.write(' ')
+    }
+    await expect(writeUntilNobodyReads()).rejects.toThrow('EPIPE')
+    await config.close()
   } finally {
     child.kill('SIGKILL')
-    server.close()
   }
 })
 

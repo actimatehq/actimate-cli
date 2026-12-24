@@ -62,9 +62,6 @@ The CLI emits JSON outside a terminal. Use `--pretty`, `--json`, or
 - `ACTIMATE_WORKSPACE_ID`: select a default workspace.
 - `ACTIMATE_CONFIG`: select the local configuration path.
 - `ACTIMATE_OAUTH_CLIENT_ID`: public client-ID override for legacy sessions.
-- `ACTIMATE_TOKEN`: temporary token override; prefer `actimate auth login`.
-- `ACTIMATE_INSECURE_STORAGE=1`: explicitly allow file-based token storage when
-  secure credential storage is unavailable. Any other value is rejected.
 - `ACTIMATE_TIMEOUT_MS`: set the request timeout in milliseconds as an integer
   from 1 to 300000.
 - `ACTIMATE_CLI_BROWSER_COMMAND`: override the command used to open the login
