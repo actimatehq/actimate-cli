@@ -6,13 +6,20 @@
 // Usage: node clean-install-smoke.mjs <folder written by pack-npm.ts>
 
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  chmodSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { delimiter, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const INSECURE_STORAGE_WARNING =
-  'WARNING: Token material is stored in the config file because insecure storage was explicitly enabled.\n'
 const PLATFORMS = {
   'darwin-arm64': 'darwin-arm64',
   'darwin-x64': 'darwin-x64',
@@ -49,7 +56,7 @@ function run(command, args, options) {
   if (result.status !== 0) {
     fail(`${options.label} exited ${result.status}: ${result.stderr || result.stdout}`)
   }
-  if (options.expectedStderr !== undefined && result.stderr !== options.expectedStderr) {
+  if (options.quiet && result.stderr !== '') {
     fail(`${options.label} wrote unexpected stderr`)
   }
   return result.stdout
@@ -129,6 +136,16 @@ function tarballs(directory, target) {
   return { version, paths: [main, platform].map((name) => join(directory, name)) }
 }
 
+/**
+ * The CLI asks the credential store of the system for a login. A server or
+ * container with Linux has none, so this stand-in answers that there is no login.
+ */
+function writeSecretTool(folder) {
+  mkdirSync(folder)
+  writeFileSync(join(folder, 'secret-tool'), '#!/bin/sh\nexit 1\n')
+  chmodSync(join(folder, 'secret-tool'), 0o755)
+}
+
 /** The runtime argument exists for tests. */
 export function runCleanInstallSmoke(artifactDirectory, runtime = process) {
   const target = PLATFORMS[`${runtime.platform}-${runtime.arch}`]
@@ -141,10 +158,13 @@ export function runCleanInstallSmoke(artifactDirectory, runtime = process) {
     const env = {
       ...process.env,
       ACTIMATE_CONFIG: join(directory, 'config.json'),
-      ACTIMATE_INSECURE_STORAGE: '1',
       npm_config_cache: join(directory, 'npm-cache'),
       npm_config_offline: 'true',
       npm_config_update_notifier: 'false',
+    }
+    if (runtime.platform === 'linux') {
+      writeSecretTool(join(directory, 'bin'))
+      env.PATH = `${join(directory, 'bin')}${delimiter}${process.env.PATH ?? ''}`
     }
     run('npm', ['install', '--no-audit', '--no-fund', ...paths], {
       cwd: directory,
@@ -152,13 +172,13 @@ export function runCleanInstallSmoke(artifactDirectory, runtime = process) {
       label: 'packed npm install',
     })
     const actimate = join(directory, 'node_modules', '.bin', 'actimate')
-    const command = (args, expectedStderr = '') => {
+    const command = (args) => {
       const label = `actimate ${args.join(' ')}`
-      return jsonEnvelope(run(actimate, args, { cwd: directory, env, label, expectedStderr }), label)
+      return jsonEnvelope(run(actimate, args, { cwd: directory, env, label, quiet: true }), label)
     }
     assertVersionEnvelope(command(['--version']), version)
     assertHelpEnvelope(command(['--help']))
-    assertHomeEnvelope(command(['--json'], INSECURE_STORAGE_WARNING))
+    assertHomeEnvelope(command(['--json']))
     const installed = JSON.parse(readFileSync(join(directory, 'node_modules/@actimate/cli/package.json')))
     const result = {
       schemaVersion: 1,

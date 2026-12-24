@@ -7,8 +7,6 @@ import { REPOSITORY_ROOT } from '../scripts/platforms.ts'
 import { temporaryFolder } from './helpers.ts'
 
 const SCRIPT = join(REPOSITORY_ROOT, 'scripts/clean-install-smoke.mjs')
-const WARNING =
-  'WARNING: Token material is stored in the config file because insecure storage was explicitly enabled.\n'
 const VERSION = { ok: true, command: 'version', data: { version: '0.1.0' } }
 const HELP = {
   ok: true,
@@ -36,7 +34,7 @@ function evaluate(name: string, call: string, env: NodeJS.ProcessEnv = {}, print
 }
 
 /** Runs the smoke test with an npm that installs a small stand-in for the CLI. */
-function smoke({ version = VERSION, help = HELP, home = HOME, stderr = WARNING, exit = 0 }: Answers = {}) {
+function smoke({ version = VERSION, help = HELP, home = HOME, stderr = '', exit = 0 }: Answers = {}) {
   const folder = temporaryFolder()
   const bin = join(folder, 'bin')
   mkdirSync(bin)
@@ -135,13 +133,11 @@ it('installs the main package and the one for this system like a user would', ()
   })
 })
 
-it('requires exactly the warning about insecure storage, and nothing else', () => {
-  for (const stderr of ['', WARNING.replace('WARNING:', 'NOTICE:'), `${WARNING}more\n`, WARNING.trimEnd()]) {
-    const result = smoke({ stderr })
-    expect(result.status).toBe(1)
-    expect(result.stderr).toContain('actimate --json wrote unexpected stderr')
-    expect(result.stdout).toBe('')
-  }
+it('fails when the installed command prints a warning', () => {
+  const result = smoke({ stderr: 'WARNING\n' })
+  expect(result.status).toBe(1)
+  expect(result.stderr).toContain('actimate --json wrote unexpected stderr')
+  expect(result.stdout).toBe('')
 })
 
 it('fails when the installed command gives another answer', () => {

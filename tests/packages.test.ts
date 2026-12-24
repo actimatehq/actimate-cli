@@ -118,7 +118,6 @@ it('ships the proprietary license and a complete README', () => {
     'cargo install actimate',
     'actimate auth login',
     'ACTIMATE_API_HOST',
-    '`ACTIMATE_INSECURE_STORAGE=1`',
     '`ACTIMATE_TIMEOUT_MS`',
     '`ACTIMATE_CLI_BROWSER_COMMAND`',
     'appends the authorization URL as the final argument',
@@ -130,6 +129,7 @@ it('ships the proprietary license and a complete README', () => {
   ]) {
     expect(readme).toContain(text)
   }
+  expect(readme).not.toMatch(/insecure|ACTIMATE_TOKEN|--token/i)
   expect(readme.toLowerCase()).toContain('headless')
   expect(readme).toMatch(/integer\s+from 1 to 300000/)
 })
