@@ -1,6 +1,6 @@
 {
   "name": "@actimate/cli-linux-x64",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Standalone Actimate CLI executable for 64-bit Linux systems.",
   "license": "SEE LICENSE IN LICENSE",

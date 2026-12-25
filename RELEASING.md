@@ -35,11 +35,11 @@ A published version is permanent. Fix a bad one with the next version.
 5. Create the GitHub release from that commit with the same six files:
 
    ```bash
-   gh release create v0.3.0 --target main --title "Actimate CLI 0.3.0" release-files/*
+   gh release create v0.4.0 --target main --title "Actimate CLI 0.4.0" release-files/*
    ```
 
 6. Start the workflow with
-   `gh workflow run release.yml --ref main --field version=0.3.0`. It stops if the
+   `gh workflow run release.yml --ref main --field version=0.4.0`. It stops if the
    version is not the one in `package.json`.
 
 The workflow downloads the files, compares them with the committed checksums, packs

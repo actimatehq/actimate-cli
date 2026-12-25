@@ -38,9 +38,13 @@ actimate auth login
 actimate auth status
 ```
 
-Login prints a verification URL and short user code. If a browser cannot open,
-including on a headless machine, open the URL on another device and enter the
-code. Secrets and bearer tokens are never placed in the URL.
+Login opens your browser. Check the account and approve, and the terminal is signed
+in. On a headless machine, use `actimate auth login --device`: it prints a link and a
+short code that you can enter on another device.
+
+The CLI keeps your login in Keychain on macOS, Credential Manager on Windows and the
+system keyring on Linux. Linux needs `secret-tool` (package `libsecret-tools` on
+Debian and Ubuntu) and an unlocked keyring, also for `--device`.
 
 ## Commands
 

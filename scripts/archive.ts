@@ -16,7 +16,13 @@ const KNOWN_PARTS = /^(?:cli|contracts|keychain|darwin|linux|windows|[0-9a-f]{16
 const KNOWN_REPOSITORY = 'actimatehq/actimate-cli'
 // Hidden folders that open source code in the programs mentions. There, words
 // often stand right before a dot, as in "Security.framework/".
-const KNOWN_FOLDERS = new Set(['well-known', 'build-id'])
+const KNOWN_FOLDERS = new Set([
+  'well-known',
+  'build-id',
+  // Not a folder: a program keeps its texts without gaps, here the end of a
+  // sentence, the three results of a login and the page "/cli/connected".
+  'successfaileddenied',
+])
 // Open source code that is part of every program names its own files like this:
 // the standard library of Rust and the cryptography library AWS-LC.
 const PUBLIC_PATHS =

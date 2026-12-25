@@ -1,6 +1,6 @@
 {
   "name": "actimate-cli-releases",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Packages the Actimate CLI for npm, PyPI and crates.io.",
   "license": "SEE LICENSE IN LICENSE",
