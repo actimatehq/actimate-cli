@@ -4,7 +4,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { once } from 'node:events'
 import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { open } from 'node:fs/promises'
-import { join } from 'node:path'
+import { delimiter, join } from 'node:path'
 import { beforeAll, expect, it } from 'vitest'
 import { packageSpecs, packRelease } from '../../scripts/pack-npm.ts'
 import { RELEASE_PLATFORMS, RELEASE_VERSION, REPOSITORY_ROOT, tarballName } from '../../scripts/platforms.ts'
@@ -27,10 +27,18 @@ function copyProgram(folder: string): string {
   return program
 }
 
-/** Never uses the login or the settings of the person who runs the tests. */
+/**
+ * Never uses the login or the settings of the person who runs the tests. A server
+ * with Linux has no credential store, so a stand-in answers that there is no login.
+ */
 function environment(folder: string): NodeJS.ProcessEnv {
+  const tools = join(folder, 'tools')
+  if (process.platform === 'linux') {
+    mkdirSync(tools, { recursive: true })
+    writeFileSync(join(tools, 'secret-tool'), '#!/bin/sh\nexit 1\n', { mode: 0o755 })
+  }
   return {
-    PATH: process.env.PATH,
+    PATH: `${tools}${delimiter}${process.env.PATH ?? ''}`,
     HOME: folder,
     ACTIMATE_CONFIG: join(folder, 'config.json'),
     npm_config_cache: join(folder, 'npm-cache'),
